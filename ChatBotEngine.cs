@@ -179,7 +179,7 @@ namespace chatBotWpf
                     return "I do not know your name yet. You can tell me by saying: My name is ...";
             }
 
-            //   response for unrecognised input
+            //   response for unrecognised inputs
             return "I am not sure I understand. Can you try rephrasing? " + GetSuggestions();
         }
 
