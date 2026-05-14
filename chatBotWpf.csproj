@@ -55,6 +55,7 @@
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </ApplicationDefinition>
+    <Compile Include="ChatBotEngine.cs" />
     <Compile Include="ChatMessage.cs" />
     <Compile Include="QuickTopic.cs" />
     <Compile Include="UserMemory.cs" />
