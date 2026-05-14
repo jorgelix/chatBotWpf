@@ -1,17 +1,154 @@
-﻿<Window x:Class="chatBotWpf.MainWindow"
+﻿<!-- MainWindow.xaml -->
+<!-- This file defines the visual layout of our chatbot window -->
+
+<Window x:Class="chatBotWpf.MainWindow"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
-        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
-        xmlns:local="clr-namespace:chatBotWpf"
-        mc:Ignorable="d"
-        Title="MainWindow" Height="450" Width="800">
-    <Grid>
-        <Grid.ColumnDefinitions>
-            <ColumnDefinition Width="139*"/>
-            <ColumnDefinition Width="79*"/>
-            <ColumnDefinition Width="582*"/>
-        </Grid.ColumnDefinitions>
+        Title="Cybersecurity Awareness Chatbot"
+        Height="700" Width="1000"
+        Background="#0F172A"
+        WindowStartupLocation="CenterScreen">
+
+    <Grid Margin="15">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <!-- Title -->
+        <TextBlock Grid.Row="0"
+                   Text=" Cybersecurity Awareness Chatbot"
+                   FontSize="26"
+                   FontWeight="Bold"
+                   Foreground="LightBlue"
+                   HorizontalAlignment="Center"
+                   Margin="0,10,0,10"/>
+
+        <!--  ASCII Banner -->
+        <Border Grid.Row="1"
+                Background="#1E293B"
+                CornerRadius="10"
+                Padding="10"
+                Margin="0,0,0,10">
+            <StackPanel>
+                <TextBlock FontFamily="Courier New"
+                           FontSize="8"
+                           Foreground="Lime"
+                           HorizontalAlignment="Center"
+                           xml:space="preserve">
+                                                                                        
+                                                                                         
+                                        :*%@@@@*:                                        
+                                    .*@@@@@@@@@@@@@*.                                    
+                                  .#@@@@+:.   .:+@@@@#.                                  
+                                 -@@@#.           .#@@@-                                 
+                               .:@@@=               =@@@:.                               
+                               .%@@*.               .*@@%.                               
+                               :@@@-                 :@@@:                               
+                               :@@@:                 :@@@:                               
+                         -@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@-                         
+                         -@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@-                         
+                         -@@@@@@@@@@@@@@@@+. .=@@@@@@@@@@@@@@@@-                         
+                         -@@@@@@@@@@@@@%..     ..#@@@@@@@@@@@@@-                         
+                         -@@@@@@@@@@@%:           :%@@@@@@@@@@@-                         
+                         -@@@@@@@@@@*.   .-+++-.   .+@@@@@@@@@@-                         
+                         -@@@@@@@@@=..:#@@@@@@@@@#:..-@@@@@@@@@-                         
+                         :@@@@@@@@:..%@@@@@@@@@@@@@%...%@@@@@@@:                         
+                         .%@@@@@@. =@@@@@@@@@@@@@@@@@+ .@@@@@@%.                         
+                         .+@@@@@:.*@@%:.         .:%@@*.:@@@@@*.                         
+                          .@@@@%.:@@@+ ...     ... +@@@-.%@@@@.                          
+                           :@@@@-:@@@@+--=#@@@#=--+@@@@-:@@@@:                           
+                            -@@@@:*@@@@@@@@@@@@@@@@@@@*:@@@@=                            
+                             :@@@@=:@@@@@@@@@@@@@@@@@-=@@@@:                             
+                              .#@@@@::@@@@@@@@@@@@@-:@@@@%.                              
+                               .-@@+..+@@@@@@@@@@@+..+@@-.                               
+                                   -%@@@@@@@@@@@@@@@%-                                   
+                                    :#@@@@@@@@@@@@@%:                                    
+                                       -%@@@@@@@%-                                       
+                                         ..=%+..
+
+
+                </TextBlock>
+                
+            </StackPanel>
+        </Border>
+
+        <!-- Chat Display -->
+        <Border Grid.Row="2"
+                Background="#1E293B"
+                CornerRadius="10"
+                Margin="0,0,0,10">
+            <ScrollViewer VerticalScrollBarVisibility="Auto">
+                <TextBox x:Name="ChatDisplay"
+                         IsReadOnly="True"
+                         TextWrapping="Wrap"
+                         FontSize="14"
+                         FontFamily="Segoe UI"
+                         Background="Transparent"
+                         Foreground="White"
+                         BorderThickness="0"
+                         Padding="10"/>
+            </ScrollViewer>
+        </Border>
+
+       
+        <Grid Grid.Row="3" Margin="0,0,0,8">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="120"/>
+                <ColumnDefinition Width="120"/>
+            </Grid.ColumnDefinitions>
+
+            <TextBox x:Name="UserInput"
+                     Grid.Column="0"
+                     Height="45"
+                     FontSize="14"
+                     Background="#1E293B"
+                     Foreground="White"
+                     CaretBrush="White"
+                     BorderBrush="#2563EB"
+                     BorderThickness="2"
+                     Margin="0,0,10,0"
+                     Padding="8"
+                     VerticalContentAlignment="Center"/>
+
+            <Button x:Name="SendButton"
+                    Grid.Column="1"
+                    Content="Send "
+                    Height="45"
+                    Margin="0,0,10,0"
+                    Background="#2563EB"
+                    Foreground="White"
+                    FontWeight="Bold"
+                    FontSize="14"
+                    BorderThickness="0"
+                    Click="SendButton_Click"/>
+
+            <Button x:Name="ClearButton"
+                    Grid.Column="2"
+                    Content="Clear "
+                    Height="45"
+                    Background="#DC2626"
+                    Foreground="White"
+                    FontWeight="Bold"
+                    FontSize="14"
+                    BorderThickness="0"
+                    Click="ClearButton_Click"/>
+        </Grid>
+
+        <!--  Status Bar -->
+        <Border Grid.Row="4"
+                Background="#1E293B"
+                CornerRadius="5"
+                Padding="8,4">
+            <TextBlock x:Name="StatusText"
+                       Text="Status: Ready"
+                       Foreground="LightGray"
+                       FontSize="12"/>
+        </Border>
 
     </Grid>
 </Window>

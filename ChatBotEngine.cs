@@ -21,7 +21,7 @@ namespace chatBotWpf
 
         public delegate string ResponseFormatter(string topic, string response);
 
-        public delegate string ResponseFormatter(string topic, string response);
+        private ResponseFormatter formatter;
 
         public ChatBotEngine(UserMemory userMemory)
         {
@@ -82,40 +82,37 @@ namespace chatBotWpf
             
             string lowerInput = input.ToLower();
 
-           
-            if (lowerInput.StartsWith("my name is "))
-            {
-                
-                memory.UserName = input.Substring(11).Trim();
-                return $"Nice to meet you, {memory.UserName}! I will remember your name.";
-            }
 
-           
+            memory.UserName = input.Substring(11).Trim();
+            string loginTime = DateTime.Now.ToString("HH:mm");
+            return $"Nice to meet you, {memory.UserName}! You joined at {loginTime}. How can I help you stay safe online today?";
+
+
             if (lowerInput.Contains("i'm interested in") || lowerInput.Contains("i am interested in"))
             {
                 if (lowerInput.Contains("privacy"))
                 {
                     memory.FavouriteTopic = "privacy";
                     memory.LastTopic = "privacy";
-                    return "Great! I will remember that you are interested in privacy. It is crucial for staying safe online.";
+                    return "Great! I will remember that you are interested in privacy. It is crucial for staying safe online." + "\n\n" + GetSuggestions(); ;
                 }
                 else if (lowerInput.Contains("password"))
                 {
                     memory.FavouriteTopic = "password";
                     memory.LastTopic = "password";
-                    return "Great! I will remember that you are interested in password safety.";
+                    return "Great! I will remember that you are interested in password safety." + "\n\n" + GetSuggestions(); ;
                 }
                 else if (lowerInput.Contains("scam"))
                 {
                     memory.FavouriteTopic = "scam";
                     memory.LastTopic = "scam";
-                    return "Great! I will remember that you are interested in scam prevention.";
+                    return "Great! I will remember that you are interested in scam prevention." + "\n\n" + GetSuggestions(); ;
                 }
                 else if (lowerInput.Contains("phishing"))
                 {
                     memory.FavouriteTopic = "phishing";
                     memory.LastTopic = "phishing";
-                    return "Great! I will remember that you are interested in phishing awareness.";
+                    return "Great! I will remember that you are interested in phishing awareness." + "\n\n" + GetSuggestions(); ;
                 }
             }
   
@@ -136,6 +133,12 @@ namespace chatBotWpf
             
             string sentimentPrefix = DetectSentiment(lowerInput);
 
+            // Handle help request
+            if (lowerInput.Contains("help"))
+            {
+                return  GetSuggestions(); ;
+            }
+
             // Check keywords in the dictionary
             foreach (var keyword in keywordResponses.Keys)
             {
@@ -155,7 +158,7 @@ namespace chatBotWpf
                     string formattedResponse = formatter(keyword, response);
 
                     
-                    return sentimentPrefix + formattedResponse;
+                    return sentimentPrefix + formattedResponse + "\n\n" + GetSuggestions();
                 }
             }
 
@@ -164,7 +167,7 @@ namespace chatBotWpf
             {
                 string name = string.IsNullOrEmpty(memory.UserName) ? "I do not know your name yet" : $"Your name is {memory.UserName}";
                 string topic = string.IsNullOrEmpty(memory.FavouriteTopic) ? "I do not know your favourite topic yet" : $"your favourite topic is {memory.FavouriteTopic}";
-                return $"{name}, and {topic}.";
+                return $"{name}, and {topic}." + "\n\n" + GetSuggestions();
             }
 
             
@@ -177,7 +180,7 @@ namespace chatBotWpf
             }
 
             //   response for unrecognised input
-            return "I am not sure I understand. Can you try rephrasing? Type 'help' for topics I can assist with.";
+            return "I am not sure I understand. Can you try rephrasing? " + GetSuggestions();
         }
 
         // Picks a random response from the list for a given keyword
@@ -207,8 +210,15 @@ namespace chatBotWpf
             return "";
         }
 
-        
-        
+        // Returns a suggestion prompt after every response
+        private string GetSuggestions()
+        {
+            return "You can ask me about: passwords, phishing, scams, privacy, browsing, or malware. " +
+                   "You can also say 'tell me more' for another tip, or 'what do you remember about me'.";
+        }
+
+
+
         private string FormatResponse(string topic, string response)
         {
             // If we know the user's name and favourite topic then personalise the response
